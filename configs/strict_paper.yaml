@@ -1,0 +1,34 @@
+run_label: strict_paper
+data_path: data/raw/project_risk_monthly.csv
+allow_synthetic: false
+synthetic_label: synthetic_demo
+split:
+  train_start: '2020-01'
+  train_end: '2023-07'
+  val_start: '2023-08'
+  val_end: '2024-09'
+  test_start: '2024-10'
+  test_end: '2025-12'
+pca:
+  alpha: 0.03
+  n_components: 4
+  explained_variance_threshold: 0.85
+model:
+  window_size: 6
+  input_dim: 4
+  lstm_units: 64
+  lstm_layers: 1
+  d_k: 64
+  dropout: 0.2
+  beta_init: 0.05
+training:
+  learning_rate: 0.001
+  loss: mse
+  batch_size: 16
+  epochs: 200
+  early_stopping_patience: 200
+  restore_best_weights: false
+  seeds: [1,2,3,4,5]
+evaluation:
+  mape: safe_mape
+  epsilon: 1.0e-8
